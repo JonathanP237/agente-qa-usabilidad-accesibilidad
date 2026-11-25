@@ -1,0 +1,3 @@
+# Severidad y prioridad (política local propuesta)
+Severidad: CRITICAL bloqueo grave o impacto extremo sin alternativa razonable demostrado; HIGH barrera importante o pérdida de funcionalidad relevante; MEDIUM dificultad significativa con alternativa; LOW impacto limitado. Justificar con evidencia y reconocer incertidumbre. El impacto serious de axe-core no se traduce automáticamente a HIGH.
+Prioridad: HIGH atención preferente por riesgo/obligación, MEDIUM tratamiento ordinario, LOW diferible. Considerar contexto y alcance, sin inventar fechas de corrección ni decisiones del negocio. La revisión humana puede rechazar la clasificación o pedir una nueva propuesta antes de confirmar.

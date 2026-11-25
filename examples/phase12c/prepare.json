@@ -1,0 +1,25 @@
+{
+  "system": {
+    "target": "UXA_STORE",
+    "name": "UXA Store",
+    "description": "Validación controlada de fase 12C",
+    "versions": [
+      "1.0.1"
+    ],
+    "devices": [
+      "desktop"
+    ],
+    "scope": "Recorrido cognitivo del carrito en UXA Store"
+  },
+  "requirements": [
+    {
+      "id": "REQ-201",
+      "title": "Agregar teclado al carrito",
+      "description": "El carrito pasa de cero a una unidad y contiene el teclado mecánico, según el verificador independiente.",
+      "source": "USER",
+      "sourceReference": "Ejemplo sintético de fase 12C; requiere revisión del responsable",
+      "priority": "HIGH",
+      "mandatory": true
+    }
+  ]
+}

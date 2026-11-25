@@ -1,0 +1,38 @@
+{
+  "packetInvocationId": "PACKET_ID",
+  "analysis": {
+    "packetInvocationId": "PACKET_ID",
+    "evaluations": [
+      {
+        "requirementId": "REQ-201",
+        "kind": "MIXED",
+        "verifiability": "VERIFIABLE",
+        "disposition": "READY_FOR_DESIGN",
+        "rationale": "Condición técnica explícita, limitada al laboratorio.",
+        "risk": "El agente podría no descubrir el control adecuado o no alcanzar el objetivo.",
+        "proposedPriority": "HIGH",
+        "acceptanceConditions": [
+          "El carrito pasa de cero a una unidad y contiene el teclado mecánico, según el verificador independiente."
+        ],
+        "questions": [],
+        "links": [
+          {
+            "criterionId": "ISO9241-EFFECTIVENESS",
+            "rationale": "Indicador técnico parcial de logro del objetivo, no eficacia humana.",
+            "mode": "AI_ASSISTED",
+            "toolNames": [
+              "open_walkthrough"
+            ],
+            "proposedMethod": "Observar, elegir acciones, interactuar y solicitar verificación independiente.",
+            "requiredEvidence": [
+              "Historial de recorrido planificado y verificación del objetivo."
+            ],
+            "limitations": [
+              "Solo GOAL-CART-001, observación DOM del contador y presencia textual del producto; no mide satisfacción humana."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

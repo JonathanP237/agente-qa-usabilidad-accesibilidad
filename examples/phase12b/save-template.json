@@ -1,0 +1,145 @@
+{
+  "packetInvocationId": "PACKET_ID",
+  "analysisInvocationId": "ANALYSIS_ID",
+  "proposal": {
+    "version": "1.0.1",
+    "analysisHash": "ANALYSIS_HASH",
+    "name": "Validación fase 12B",
+    "description": "Plan sintético independiente; se esperan resultados negativos reales si se detectan infracciones.",
+    "objective": "Validar los cinco adaptadores nuevos y preservar sus resultados.",
+    "cases": [
+      {
+        "id": "ACC-101",
+        "requirementId": "REQ-101",
+        "criterionId": "WCAG-1.1.1",
+        "device": "desktop",
+        "tool": "analyze_page",
+        "operationId": null,
+        "title": "Inventario de imágenes",
+        "objective": "Todas las imágenes del inventario tienen atributo alt.",
+        "preconditions": [
+          "UXA Store 1.0.1 disponible en un contexto nuevo."
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "action": "Ejecutar analyze_page con el alcance aprobado y observar el informe.",
+            "expectedResult": "Todas las imágenes del inventario tienen atributo alt."
+          }
+        ],
+        "expectedResult": "Todas las imágenes del inventario tienen atributo alt.",
+        "acceptanceIndices": [
+          0
+        ],
+        "limitation": "Solo comprueba presencia de atributo, no su pertinencia."
+      },
+      {
+        "id": "ACC-102",
+        "requirementId": "REQ-102",
+        "criterionId": "WCAG-2.5.3",
+        "device": "desktop",
+        "tool": "scan_accessibility",
+        "operationId": null,
+        "title": "Escaneo inicial",
+        "objective": "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones.",
+        "preconditions": [
+          "UXA Store 1.0.1 disponible en un contexto nuevo."
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "action": "Ejecutar scan_accessibility con el alcance aprobado y observar el informe.",
+            "expectedResult": "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones."
+          }
+        ],
+        "expectedResult": "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones.",
+        "acceptanceIndices": [
+          0
+        ],
+        "limitation": "Umbral técnico de todas las reglas seleccionadas; no certifica WCAG 2.5.3 ni conformidad general."
+      },
+      {
+        "id": "ACC-103",
+        "requirementId": "REQ-103",
+        "criterionId": "WCAG-4.1.2",
+        "device": "desktop",
+        "tool": "scan_accessibility_states",
+        "operationId": "CART",
+        "title": "Escaneo de carrito",
+        "objective": "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones.",
+        "preconditions": [
+          "UXA Store 1.0.1 disponible en un contexto nuevo."
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "action": "Ejecutar scan_accessibility_states con el alcance aprobado y observar el informe.",
+            "expectedResult": "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones."
+          }
+        ],
+        "expectedResult": "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones.",
+        "acceptanceIndices": [
+          0
+        ],
+        "limitation": "Umbral técnico de todas las reglas seleccionadas; no certifica WCAG 4.1.2."
+      },
+      {
+        "id": "USA-101",
+        "requirementId": "REQ-104",
+        "criterionId": "ISO9241-EFFECTIVENESS",
+        "device": "desktop",
+        "tool": "run_usability_tasks",
+        "operationId": "USA-001",
+        "title": "Búsqueda de producto",
+        "objective": "La tarea USA-001 alcanza su objetivo predefinido según el verificador técnico.",
+        "preconditions": [
+          "UXA Store 1.0.1 disponible en un contexto nuevo."
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "action": "Ejecutar run_usability_tasks con el alcance aprobado y observar el informe.",
+            "expectedResult": "La tarea USA-001 alcanza su objetivo predefinido según el verificador técnico."
+          }
+        ],
+        "expectedResult": "La tarea USA-001 alcanza su objetivo predefinido según el verificador técnico.",
+        "acceptanceIndices": [
+          0
+        ],
+        "limitation": "Eficacia técnica de una tarea programada, no eficacia humana."
+      },
+      {
+        "id": "USA-102",
+        "requirementId": "REQ-105",
+        "criterionId": "ISO25010-INTERACTION",
+        "device": "desktop",
+        "tool": "analyze_error_recovery",
+        "operationId": "REC-001",
+        "title": "Recuperación de correo inválido",
+        "objective": "El escenario REC-001 verifica el rechazo y la recuperación según el verificador técnico.",
+        "preconditions": [
+          "UXA Store 1.0.1 disponible en un contexto nuevo."
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "action": "Ejecutar analyze_error_recovery con el alcance aprobado y observar el informe.",
+            "expectedResult": "El escenario REC-001 verifica el rechazo y la recuperación según el verificador técnico."
+          }
+        ],
+        "expectedResult": "El escenario REC-001 verifica el rechazo y la recuperación según el verificador técnico.",
+        "acceptanceIndices": [
+          0
+        ],
+        "limitation": "No verifica comprensión humana ni calidad integral de mensajes."
+      }
+    ],
+    "gaps": [],
+    "exitCriteria": {
+      "minimumExecutionRate": 100,
+      "minimumPassRate": 100,
+      "noOpenCriticalDefects": true,
+      "mandatoryHighPriorityMustPass": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "system": {
+    "target": "UXA_STORE",
+    "name": "UXA Store",
+    "description": "Tienda web de laboratorio académico",
+    "versions": ["1.0.0", "1.0.1"],
+    "devices": ["desktop", "mobile"],
+    "scope": "Carrito de compras e interacción con teclado"
+  },
+  "requirements": [
+    {"id":"REQ-001","title":"Agregar teclado mediante teclado","description":"Se debe poder agregar un teclado mecánico al carrito usando exclusivamente el teclado desde el carrito vacío.","source":"USER","sourceReference":"Ejemplo sintético de fase 10","priority":"HIGH","mandatory":true},
+    {"id":"REQ-002","title":"Facilidad de uso","description":"La tienda debe ser fácil de usar.","source":"USER","sourceReference":"Ejemplo sintético de fase 10","priority":"MEDIUM","mandatory":true},
+    {"id":"REQ-003","title":"Satisfacción humana","description":"Medir la satisfacción de usuarios reales después de comprar.","source":"USER","sourceReference":"Ejemplo sintético de fase 10","priority":"LOW","mandatory":false}
+  ]
+}

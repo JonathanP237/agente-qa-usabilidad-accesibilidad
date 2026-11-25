@@ -1,0 +1,2 @@
+# Informe de propuesta
+Título conciso, descripción verificable, pasos para reproducir el escaneo en estados realmente observados, esperado/actual, impacto potencial, recomendación no aplicada, justificación de agrupación, severidad y prioridad propuestas. El servidor incorpora casos, evidenceIds, selectores, criterios, regla, estados y ocurrencias. No afirmes que se probó una tecnología asistiva si no ocurrió. La revisión humana externa queda vinculada al hash del paquete y la propuesta. No confundas revisión con cierre o autorización de liberación.

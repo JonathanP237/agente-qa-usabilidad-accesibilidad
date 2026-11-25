@@ -1,0 +1,61 @@
+{
+  "system": {
+    "target": "UXA_STORE",
+    "name": "UXA Store",
+    "description": "Laboratorio académico para validación de adaptadores",
+    "versions": [
+      "1.0.1"
+    ],
+    "devices": [
+      "desktop"
+    ],
+    "scope": "Cinco operaciones automatizadas independientes de fase 12B"
+  },
+  "requirements": [
+    {
+      "id": "REQ-101",
+      "title": "Inventario de imágenes",
+      "description": "Todas las imágenes del inventario tienen atributo alt.",
+      "source": "USER",
+      "sourceReference": "Ejemplo sintético para validar fase 12B; requiere revisión del responsable",
+      "priority": "HIGH",
+      "mandatory": true
+    },
+    {
+      "id": "REQ-102",
+      "title": "Escaneo inicial",
+      "description": "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones.",
+      "source": "USER",
+      "sourceReference": "Ejemplo sintético para validar fase 12B; requiere revisión del responsable",
+      "priority": "HIGH",
+      "mandatory": true
+    },
+    {
+      "id": "REQ-103",
+      "title": "Escaneo de carrito",
+      "description": "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones.",
+      "source": "USER",
+      "sourceReference": "Ejemplo sintético para validar fase 12B; requiere revisión del responsable",
+      "priority": "HIGH",
+      "mandatory": true
+    },
+    {
+      "id": "REQ-104",
+      "title": "Búsqueda de producto",
+      "description": "La tarea USA-001 alcanza su objetivo predefinido según el verificador técnico.",
+      "source": "USER",
+      "sourceReference": "Ejemplo sintético para validar fase 12B; requiere revisión del responsable",
+      "priority": "HIGH",
+      "mandatory": true
+    },
+    {
+      "id": "REQ-105",
+      "title": "Recuperación de correo inválido",
+      "description": "El escenario REC-001 verifica el rechazo y la recuperación según el verificador técnico.",
+      "source": "USER",
+      "sourceReference": "Ejemplo sintético para validar fase 12B; requiere revisión del responsable",
+      "priority": "HIGH",
+      "mandatory": true
+    }
+  ]
+}

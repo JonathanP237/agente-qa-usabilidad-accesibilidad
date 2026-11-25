@@ -1,0 +1,2 @@
+# Triage
+Distingue ocurrencias de nodos y grupos técnicos de defectos confirmados. Una regla repetida en varios estados puede ser un mismo patrón de problema, pero no demuestra causa raíz. Agrupa únicamente con justificación, conserva todas las referencias, y registra aplazamientos. Un caso FAILED es un resultado del contrato, no una confirmación automática de defecto. Los criterios descubiertos se derivan de etiquetas WCAG del motor, no de los criterios planeados; no implican certificación normativa.

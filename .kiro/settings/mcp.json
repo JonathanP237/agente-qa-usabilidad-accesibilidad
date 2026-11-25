@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "uxa-qa-agent": {
+      "command": "C:/Program Files/nodejs/node.exe",
+      "args": [
+        "C:/Users/Jonathan/Desktop/uxa-qa-agent/mcp-server/index.js"
+      ],
+      "disabled": false,
+      "autoApprove": [],
+      "disabledTools": []
+    }
+  }
+}

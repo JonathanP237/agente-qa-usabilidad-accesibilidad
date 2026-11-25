@@ -1,0 +1,50 @@
+{
+  "packetInvocationId": "PACKET_ID",
+  "analysisInvocationId": "ANALYSIS_ID",
+  "proposal": {
+    "version": "1.0.1",
+    "analysisHash": "ANALYSIS_HASH",
+    "name": "Validación fase 12C",
+    "description": "Recorrido cognitivo independiente dentro de un plan aprobado.",
+    "objective": "Validar vínculo entre recorrido, verificación y evidencia.",
+    "cases": [
+      {
+        "id": "USA-201",
+        "requirementId": "REQ-201",
+        "criterionId": "ISO9241-EFFECTIVENESS",
+        "device": "desktop",
+        "tool": "open_walkthrough",
+        "operationId": null,
+        "title": "Agregar teclado al carrito mediante recorrido",
+        "objective": "Agregar exactamente un teclado mecánico al carrito",
+        "preconditions": [
+          "UXA Store 1.0.1 disponible, contexto nuevo y carrito vacío."
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "action": "Observar la interfaz y elegir una acción pertinente al objetivo.",
+            "expectedResult": "Identificar un control habilitado según la observación actual."
+          },
+          {
+            "order": 2,
+            "action": "Interactuar con el control elegido y solicitar verificación independiente.",
+            "expectedResult": "El carrito pasa de cero a una unidad y contiene el teclado mecánico, según el verificador independiente."
+          }
+        ],
+        "expectedResult": "El carrito pasa de cero a una unidad y contiene el teclado mecánico, según el verificador independiente.",
+        "acceptanceIndices": [
+          0
+        ],
+        "limitation": "Solo GOAL-CART-001, observación DOM del contador y presencia textual del producto; no mide satisfacción humana."
+      }
+    ],
+    "gaps": [],
+    "exitCriteria": {
+      "minimumExecutionRate": 100,
+      "minimumPassRate": 100,
+      "noOpenCriticalDefects": true,
+      "mandatoryHighPriorityMustPass": true
+    }
+  }
+}

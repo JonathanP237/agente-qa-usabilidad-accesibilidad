@@ -1,0 +1,11 @@
+{
+  "packetInvocationId": "REEMPLAZAR_CON_ID_DEL_PAQUETE",
+  "analysis": {
+    "packetInvocationId": "REEMPLAZAR_CON_ID_DEL_PAQUETE",
+    "evaluations": [
+      {"requirementId":"REQ-001","kind":"MIXED","verifiability":"VERIFIABLE","disposition":"READY_FOR_DESIGN","rationale":"El objetivo y la modalidad de interacción están definidos.","risk":"Usuarios que solo utilizan teclado podrían no acceder a la acción.","proposedPriority":"HIGH","acceptanceConditions":["El control se alcanza mediante Tab y Enter o Espacio cambia el contador desde cero a uno."],"questions":[],"links":[{"criterionId":"WCAG-2.1.1","rationale":"El requisito especifica operación con teclado.","mode":"AUTOMATED","toolNames":["analyze_keyboard"],"proposedMethod":"Observar Tab y probar Enter y Espacio en contextos independientes.","requiredEvidence":["Traza de foco y estados antes/después de activación."],"limitations":["Solo evalúa el control de teclado mecánico y el contador; no toda la funcionalidad ni prueba independiente del contenido exacto del carrito."]}]},
+      {"requirementId":"REQ-002","kind":"NON_FUNCTIONAL","verifiability":"AMBIGUOUS","disposition":"NEEDS_CLARIFICATION","rationale":"No especifica tareas, contexto ni umbral de aceptación.","risk":"No hay base objetiva para juzgar facilidad de uso.","proposedPriority":"MEDIUM","acceptanceConditions":[],"questions":["¿Qué tareas y qué condiciones de aceptación definen facilidad de uso?"],"links":[]},
+      {"requirementId":"REQ-003","kind":"NON_FUNCTIONAL","verifiability":"INCOMPLETE","disposition":"NOT_EXECUTABLE","rationale":"El agente no mide experiencia subjetiva de usuarios reales.","risk":"Una métrica técnica podría confundirse con satisfacción.","proposedPriority":"LOW","acceptanceConditions":[],"questions":[],"links":[{"criterionId":"ISO9241-SATISFACTION","rationale":"Es una dimensión de usabilidad, no una métrica técnica.","mode":"MANUAL","toolNames":[],"proposedMethod":"Registrar como no evaluable en el alcance actual.","requiredEvidence":["Medición humana no disponible en el agente."],"limitations":["No se incorporan participantes al flujo operativo del agente."]}]}
+    ]
+  }
+}

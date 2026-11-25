@@ -1,0 +1,14 @@
+---
+name: test-execution
+description: Dirige la ejecución de planes de usabilidad y accesibilidad aprobados mediante MCP, conserva resultados verificables y evita modificaciones del alcance o de las evidencias.
+---
+
+# Ejecución planificada
+
+1. Identifica el plan solicitado y consulta get_test_plan. Si falta aprobación o el hash no coincide, detente y solicita al responsable que revise el plan mediante el comando local de aprobación. Nunca lo ejecutes tú ni modifiques archivos.
+2. Confirma que la ejecución fue solicitada por el usuario y que el laboratorio está disponible. Inicia start_test_execution con el planId y planHash consultados. Conserva executionId.
+3. Utiliza execute_test_case con executionId y testCaseId, sin sustituir herramientas ni parámetros. Prioriza casos obligatorios y de prioridad alta según el plan revisado. En fase 12A únicamente analyze_keyboard automatizado tiene adaptador. Los demás casos se registran BLOCKED, no se ejecutan directamente como sustitución.
+4. No repitas casos ya procesados. Si existe un intento sin confirmar o error de persistencia, informa el problema; no borres bloqueos ni evidencias y no inicies otra corrida para ocultarlo.
+5. Consulta get_execution_status. Distingue PASSED, FAILED, ERROR, INCONCLUSIVE, BLOCKED y pendientes. El veredicto de teclado se limita a su contrato técnico: no prueba contenido exacto del carrito ni conformidad normativa. No inventes resultados, métricas, defectos ni satisfacción humana.
+6. Finaliza con finish_test_execution cuando corresponda. Los casos no ejecutados permanecen registrados como BLOCKED. COMPLETED no significa aprobación del producto; INTERRUPTED no equivale a un fallo del producto. No declares integridad sellada: la revisión de defectos es posterior.
+7. Resume alcance, estados, evidencia, brechas y limitaciones. Conserva identificadores. No leas informes masivos si el resumen es suficiente.

@@ -1,0 +1,203 @@
+{
+  "createdAt": "2026-11-25T04:49:19.966Z",
+  "description": "Diseño de ejemplo de la fase 11.",
+  "exitCriteria": {
+    "mandatoryHighPriorityMustPass": true,
+    "minimumExecutionRate": 100,
+    "minimumPassRate": 100,
+    "noOpenCriticalDefects": true,
+    "requireEvidence": true
+  },
+  "id": "PLAN-11319855441235700246632796797",
+  "name": "Interacción con teclado UXA Store 1.0.1",
+  "objective": "Evaluar el acceso y la activación del botón de teclado mecánico con teclado.",
+  "pendingQuestions": [
+    "REQ-002: ¿Qué tareas y qué condiciones de aceptación definen facilidad de uso?"
+  ],
+  "productVersion": "1.0.1",
+  "qualityCriteria": [
+    {
+      "category": "ACCESSIBILITY",
+      "conformityLevel": "A",
+      "description": "Operación mediante teclado de la funcionalidad aplicable.",
+      "executionModes": [
+        "AUTOMATED",
+        "MANUAL"
+      ],
+      "id": "WCAG-2.1.1",
+      "name": "Teclado",
+      "reference": "2.1.1",
+      "sourceUrl": "https://www.w3.org/TR/WCAG22/#keyboard",
+      "standard": "WCAG 2.2"
+    }
+  ],
+  "requirements": [
+    {
+      "description": "Se debe poder agregar un teclado mecánico al carrito usando exclusivamente el teclado desde el carrito vacío.",
+      "id": "REQ-001",
+      "mandatory": true,
+      "priority": "HIGH",
+      "source": "USER",
+      "sourceReference": "Ejemplo sintético de fase 10",
+      "title": "Agregar teclado mediante teclado"
+    },
+    {
+      "description": "La tienda debe ser fácil de usar.",
+      "id": "REQ-002",
+      "mandatory": true,
+      "priority": "MEDIUM",
+      "source": "USER",
+      "sourceReference": "Ejemplo sintético de fase 10",
+      "title": "Facilidad de uso"
+    },
+    {
+      "description": "Medir la satisfacción de usuarios reales después de comprar.",
+      "id": "REQ-003",
+      "mandatory": false,
+      "priority": "LOW",
+      "source": "USER",
+      "sourceReference": "Ejemplo sintético de fase 10",
+      "title": "Satisfacción humana"
+    }
+  ],
+  "scope": {
+    "baseUrl": "http://127.0.0.1:3000/v2/",
+    "excludedPages": [],
+    "includedPages": [
+      "/v2/"
+    ],
+    "limitations": [
+      "Diseño estructural, no ejecución ni aprobación.",
+      "Una asociación con una herramienta no garantiza cobertura semántica del criterio o del requisito.",
+      "Cada plan corresponde a una versión; mobile es una resolución emulada.",
+      "Los métodos dependientes de una corrida (métricas y revisión heurística) requieren orquestación posterior.",
+      "Un plan no constituye certificación normativa ni medición de satisfacción humana.",
+      "Los criterios de salida se proponen para los casos diseñados; no resuelven los requisitos excluidos ni las brechas.",
+      "REQ-002: NEEDS_CLARIFICATION. No especifica tareas, contexto ni umbral de aceptación.",
+      "REQ-003: NOT_EXECUTABLE. El agente no mide experiencia subjetiva de usuarios reales.",
+      "ACC-001: Se verifica el contador y el control seleccionado, no el contenido exacto del carrito ni toda WCAG 2.1.1.",
+      "ACC-002: Se verifica el contador y el control seleccionado, no el contenido exacto del carrito ni toda WCAG 2.1.1."
+    ]
+  },
+  "status": "DRAFT",
+  "testCases": [
+    {
+      "criterionIds": [
+        "WCAG-2.1.1"
+      ],
+      "executionMode": "AUTOMATED",
+      "expectedResult": "Enter y Space devuelven REACHED y PASSED, con contador inicial 0 y final 1.",
+      "id": "ACC-001",
+      "mandatory": true,
+      "objective": "Comprobar acceso por Tab y activación del control de teclado mecánico mediante Enter y Espacio.",
+      "preconditions": [
+        "UXA Store accesible en la versión indicada.",
+        "Contextos nuevos con carrito vacío para cada activación."
+      ],
+      "priority": "HIGH",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "DESIGNED",
+      "steps": [
+        {
+          "action": "Ejecutar analyze_keyboard y observar la navegación mediante Tab y Shift+Tab.",
+          "expectedResult": "El control objetivo es alcanzable mediante Tab.",
+          "order": 1
+        },
+        {
+          "action": "Observar las pruebas independientes de activación mediante Enter y Espacio.",
+          "expectedResult": "Cada activación desde contador cero cambia el contador a uno.",
+          "order": 2
+        }
+      ],
+      "testData": {
+        "device": "desktop",
+        "operation": {
+          "args": {
+            "device": "desktop",
+            "headed": false,
+            "version": "1.0.1"
+          },
+          "tool": "analyze_keyboard"
+        },
+        "requirementAnalysis": {
+          "acceptanceConditions": [
+            "El control se alcanza mediante Tab y Enter o Espacio cambia el contador desde cero a uno."
+          ],
+          "analysisHash": "02b236833c1535a8638bac1b0114081d6c4b5753f9fdd9b2d56cc69335cbfd54",
+          "analysisInvocationId": "14f853ed-208b-4c0c-8f42-104dec5275dd",
+          "limitations": [
+            "Solo evalúa el control de teclado mecánico y el contador; no toda la funcionalidad ni prueba independiente del contenido exacto del carrito.",
+            "Se verifica el contador y el control seleccionado, no el contenido exacto del carrito ni toda WCAG 2.1.1."
+          ],
+          "packetInvocationId": "7d3a4918-4dff-470c-8967-bb9387d54a2d",
+          "requiredEvidence": [
+            "Traza de foco y estados antes/después de activación."
+          ]
+        }
+      },
+      "title": "Activación por teclado (desktop)",
+      "type": "ACCESSIBILITY"
+    },
+    {
+      "criterionIds": [
+        "WCAG-2.1.1"
+      ],
+      "executionMode": "AUTOMATED",
+      "expectedResult": "Enter y Space devuelven REACHED y PASSED, con contador inicial 0 y final 1.",
+      "id": "ACC-002",
+      "mandatory": true,
+      "objective": "Comprobar acceso por Tab y activación del control de teclado mecánico mediante Enter y Espacio.",
+      "preconditions": [
+        "UXA Store accesible en la versión indicada.",
+        "Contextos nuevos con carrito vacío para cada activación."
+      ],
+      "priority": "HIGH",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "DESIGNED",
+      "steps": [
+        {
+          "action": "Ejecutar analyze_keyboard y observar la navegación mediante Tab y Shift+Tab.",
+          "expectedResult": "El control objetivo es alcanzable mediante Tab.",
+          "order": 1
+        },
+        {
+          "action": "Observar las pruebas independientes de activación mediante Enter y Espacio.",
+          "expectedResult": "Cada activación desde contador cero cambia el contador a uno.",
+          "order": 2
+        }
+      ],
+      "testData": {
+        "device": "mobile",
+        "operation": {
+          "args": {
+            "device": "mobile",
+            "headed": false,
+            "version": "1.0.1"
+          },
+          "tool": "analyze_keyboard"
+        },
+        "requirementAnalysis": {
+          "acceptanceConditions": [
+            "El control se alcanza mediante Tab y Enter o Espacio cambia el contador desde cero a uno."
+          ],
+          "analysisHash": "02b236833c1535a8638bac1b0114081d6c4b5753f9fdd9b2d56cc69335cbfd54",
+          "analysisInvocationId": "14f853ed-208b-4c0c-8f42-104dec5275dd",
+          "limitations": [
+            "Solo evalúa el control de teclado mecánico y el contador; no toda la funcionalidad ni prueba independiente del contenido exacto del carrito.",
+            "Se verifica el contador y el control seleccionado, no el contenido exacto del carrito ni toda WCAG 2.1.1."
+          ],
+          "packetInvocationId": "7d3a4918-4dff-470c-8967-bb9387d54a2d",
+          "requiredEvidence": [
+            "Traza de foco y estados antes/después de activación."
+          ]
+        }
+      },
+      "title": "Activación por teclado (mobile)",
+      "type": "ACCESSIBILITY"
+    }
+  ]
+}

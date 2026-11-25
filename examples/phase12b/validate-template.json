@@ -1,0 +1,158 @@
+{
+  "packetInvocationId": "PACKET_ID",
+  "analysis": {
+    "packetInvocationId": "PACKET_ID",
+    "evaluations": [
+      {
+        "requirementId": "REQ-101",
+        "kind": "MIXED",
+        "verifiability": "VERIFIABLE",
+        "disposition": "READY_FOR_DESIGN",
+        "rationale": "Condición técnica explícita, limitada al laboratorio.",
+        "risk": "La condición técnica podría no alcanzarse.",
+        "proposedPriority": "HIGH",
+        "acceptanceConditions": [
+          "Todas las imágenes del inventario tienen atributo alt."
+        ],
+        "questions": [],
+        "links": [
+          {
+            "criterionId": "WCAG-1.1.1",
+            "rationale": "Referencia relacionada de manera parcial; el umbral técnico se limita a la condición descrita.",
+            "mode": "AUTOMATED",
+            "toolNames": [
+              "analyze_page"
+            ],
+            "proposedMethod": "Ejecutar la operación seleccionada y verificar su resultado técnico.",
+            "requiredEvidence": [
+              "Informe técnico persistido y trazable."
+            ],
+            "limitations": [
+              "Solo comprueba presencia de atributo, no su pertinencia."
+            ]
+          }
+        ]
+      },
+      {
+        "requirementId": "REQ-102",
+        "kind": "MIXED",
+        "verifiability": "VERIFIABLE",
+        "disposition": "READY_FOR_DESIGN",
+        "rationale": "Condición técnica explícita, limitada al laboratorio.",
+        "risk": "La condición técnica podría no alcanzarse.",
+        "proposedPriority": "HIGH",
+        "acceptanceConditions": [
+          "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones."
+        ],
+        "questions": [],
+        "links": [
+          {
+            "criterionId": "WCAG-2.5.3",
+            "rationale": "Referencia relacionada de manera parcial; el umbral técnico se limita a la condición descrita.",
+            "mode": "AUTOMATED",
+            "toolNames": [
+              "scan_accessibility"
+            ],
+            "proposedMethod": "Ejecutar la operación seleccionada y verificar su resultado técnico.",
+            "requiredEvidence": [
+              "Informe técnico persistido y trazable."
+            ],
+            "limitations": [
+              "Umbral técnico de todas las reglas seleccionadas; no certifica WCAG 2.5.3 ni conformidad general."
+            ]
+          }
+        ]
+      },
+      {
+        "requirementId": "REQ-103",
+        "kind": "MIXED",
+        "verifiability": "VERIFIABLE",
+        "disposition": "READY_FOR_DESIGN",
+        "rationale": "Condición técnica explícita, limitada al laboratorio.",
+        "risk": "La condición técnica podría no alcanzarse.",
+        "proposedPriority": "HIGH",
+        "acceptanceConditions": [
+          "El escaneo automatizado del estado evaluado no devuelve reglas con infracciones."
+        ],
+        "questions": [],
+        "links": [
+          {
+            "criterionId": "WCAG-4.1.2",
+            "rationale": "Referencia relacionada de manera parcial; el umbral técnico se limita a la condición descrita.",
+            "mode": "AUTOMATED",
+            "toolNames": [
+              "scan_accessibility_states"
+            ],
+            "proposedMethod": "Ejecutar la operación seleccionada y verificar su resultado técnico.",
+            "requiredEvidence": [
+              "Informe técnico persistido y trazable."
+            ],
+            "limitations": [
+              "Umbral técnico de todas las reglas seleccionadas; no certifica WCAG 4.1.2."
+            ]
+          }
+        ]
+      },
+      {
+        "requirementId": "REQ-104",
+        "kind": "MIXED",
+        "verifiability": "VERIFIABLE",
+        "disposition": "READY_FOR_DESIGN",
+        "rationale": "Condición técnica explícita, limitada al laboratorio.",
+        "risk": "La condición técnica podría no alcanzarse.",
+        "proposedPriority": "HIGH",
+        "acceptanceConditions": [
+          "La tarea USA-001 alcanza su objetivo predefinido según el verificador técnico."
+        ],
+        "questions": [],
+        "links": [
+          {
+            "criterionId": "ISO9241-EFFECTIVENESS",
+            "rationale": "Referencia relacionada de manera parcial; el umbral técnico se limita a la condición descrita.",
+            "mode": "AUTOMATED",
+            "toolNames": [
+              "run_usability_tasks"
+            ],
+            "proposedMethod": "Ejecutar la operación seleccionada y verificar su resultado técnico.",
+            "requiredEvidence": [
+              "Informe técnico persistido y trazable."
+            ],
+            "limitations": [
+              "Eficacia técnica de una tarea programada, no eficacia humana."
+            ]
+          }
+        ]
+      },
+      {
+        "requirementId": "REQ-105",
+        "kind": "MIXED",
+        "verifiability": "VERIFIABLE",
+        "disposition": "READY_FOR_DESIGN",
+        "rationale": "Condición técnica explícita, limitada al laboratorio.",
+        "risk": "La condición técnica podría no alcanzarse.",
+        "proposedPriority": "HIGH",
+        "acceptanceConditions": [
+          "El escenario REC-001 verifica el rechazo y la recuperación según el verificador técnico."
+        ],
+        "questions": [],
+        "links": [
+          {
+            "criterionId": "ISO25010-INTERACTION",
+            "rationale": "Referencia relacionada de manera parcial; el umbral técnico se limita a la condición descrita.",
+            "mode": "AUTOMATED",
+            "toolNames": [
+              "analyze_error_recovery"
+            ],
+            "proposedMethod": "Ejecutar la operación seleccionada y verificar su resultado técnico.",
+            "requiredEvidence": [
+              "Informe técnico persistido y trazable."
+            ],
+            "limitations": [
+              "No verifica comprensión humana ni calidad integral de mensajes."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
