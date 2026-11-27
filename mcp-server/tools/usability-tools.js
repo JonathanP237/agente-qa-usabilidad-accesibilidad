@@ -6,6 +6,9 @@ import { runErrorRecovery } from '../../core/usability/error-recovery-analyzer.j
 import { writeJsonAtomic } from '../../core/storage/json-storage.js';
 import { createUsabilityExecutionRunner } from '../../core/usability/usability-execution-runner.js';
 import { createUsabilityReportRunner } from '../../core/usability/usability-report-runner.js';
+import { createTelemetry } from '../../core/telemetry/operation-telemetry.js';
+import { createInstrumentedRegistrar } from '../tool-telemetry.js';
+import { DEFAULT_STORAGE_ROOT } from '../../core/storage/plan-store.js';
 const uuid=z.string().regex(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i);
 const unique=(values)=>z.array(z.enum(values)).min(1).max(values.length).refine(a=>new Set(a).size===a.length,'No se admiten duplicados');
 const scope={versions:unique(['1.0.0','1.0.1']),devices:unique(['desktop','mobile']),headed:z.boolean().optional(),collectEvidence:z.boolean().optional()};
@@ -14,14 +17,9 @@ const review=z.object({sourceInvocationId:uuid,evaluations:z.array(z.object({id:
 export function registerUsabilityTools(server){
     const run=createUsabilityExecutionRunner({launch:o=>chromium.launch(o),runUsabilityTask,runErrorRecovery,writeJsonAtomic});
     const reports=createUsabilityReportRunner({writeJsonAtomic});
-    function register(name,title,description,inputSchema,fn){
-        server.registerTool(name,{title,description,inputSchema},async args=>{
-            let result;
-            try{result=await fn(args);}catch(e){result={status:'ERROR',error:e instanceof Error?e.message:String(e),reportPath:null};}
-            console.error(name,result.invocationId??'',result.status);
-            return {isError:result.status==='ERROR',content:[{type:'text',text:JSON.stringify(result)}]};
-        });
-    }
+    const telemetry=createTelemetry({storageRoot:DEFAULT_STORAGE_ROOT});
+    const instrument=createInstrumentedRegistrar(server,telemetry,{layer:'BROWSER_RUNNER',errorPayload:message=>({status:'ERROR',error:String(message),reportPath:null})});
+    function register(name,title,description,inputSchema,fn){instrument(name,{title,description,inputSchema},fn,{resultStatusError:true,layer:'BROWSER_RUNNER'});}
     register('run_usability_tasks','Ejecutar tareas de usabilidad','Selecciona tareas automatizadas USA-001 (buscar teclado), USA-002 (agregar teclado), USA-003 (compra simulada). Contextos independientes y verificaciones deterministas. EXECUTED no significa todas aprobadas. No mide usuarios humanos.',z.object({...scope,taskIds:unique(['USA-001','USA-002','USA-003'])}).strict(),a=>run('tasks',a));
     register('analyze_error_recovery','Analizar recuperación de errores','Ejecuta REC-001 (correo inválido) y REC-002 (nombre omitido) en el laboratorio. Comprueba rechazo antes de recuperar y conserva observaciones. No mide comprensión humana.',z.object({...scope,scenarioIds:unique(['REC-001','REC-002'])}).strict(),a=>run('recovery',a));
     register('calculate_usability_metrics','Calcular métricas de usabilidad','Calcula métricas desde una corrida de tareas existente, sin repetir el navegador. sourceKind mcp por defecto, legacy para scripts convencionales. No mide satisfacción humana.',source,reports.metrics);

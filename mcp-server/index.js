@@ -2,6 +2,8 @@ import { registerComparativeTools } from "./tools/comparative-tools.js";
 import { registerReportingTools } from "./tools/reporting-tools.js";
 import { registerClosureTools } from "./tools/closure-tools.js";
 import { registerDefectTriageTools } from "./tools/defect-triage-tools.js";
+import { registerAutoDefectsTools } from "./tools/auto-defects-tools.js";
+import { registerQualityAnalysisTools } from "./tools/quality-analysis-tools.js";
 import { registerExecutionAnalysisTools } from "./tools/execution-analysis-tools.js";
 import { registerExecutionTools } from "./tools/execution-tools.js";
 import { registerTestDesignTools } from "./tools/test-design-tools.js";
@@ -80,8 +82,12 @@ function createServer() {
                     "validate_defect_triage",
                     "get_defect_triage",
                     "get_execution_defects",
+                    "consolidate_execution_defects",
+                    "get_execution_defects_auto",
                     "evaluate_execution_exit",
                     "verify_execution_closure",
+                    "prepare_quality_analysis",
+                    "submit_quality_analysis",
                     "generate_execution_reports",
                     "generate_comparative_reports"
                 ],
@@ -125,7 +131,9 @@ function createServer() {
     registerExecutionAnalysisTools(server);
 
     registerDefectTriageTools(server);
+    registerAutoDefectsTools(server);
     registerClosureTools(server);
+    registerQualityAnalysisTools(server);
     registerReportingTools(server);
     registerComparativeTools(server);
 

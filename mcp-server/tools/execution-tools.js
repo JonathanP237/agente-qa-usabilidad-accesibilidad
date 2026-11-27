@@ -13,6 +13,8 @@ import { writeJsonAtomic } from '../../core/storage/json-storage.js';
 import { hashObject } from '../../core/utils/hash.js';
 import { requireExecutionDirectory, requireDirectory, requireRegularFile } from '../../core/storage/execution-paths.js';
 import { assertExecutionUnsealed } from '../../core/storage/defect-store.js';
+import { createTelemetry } from '../../core/telemetry/operation-telemetry.js';
+import { createInstrumentedRegistrar } from '../tool-telemetry.js';
 
 import { analyzePage } from '../../core/browser/page-analyzer.js';
 import { scanAccessibility } from '../../core/browser/accessibility-scanner.js';
@@ -52,8 +54,13 @@ export function registerExecutionTools(server) {
         ['get_execution_status','Consultar progreso de corrida','Recupera estados y referencias verificadas de evidencia. No ejecuta pruebas.',z.object({executionId}).strict(),run.status],
         ['finish_test_execution','Finalizar corrida','Finaliza resultados; casos pendientes se bloquean y la corrida queda INTERRUPTED. No sella ni declara cumplimiento.',z.object({executionId}).strict(),run.finish]
     ];
-    for(const [name,title,description,inputSchema,fn] of tools) server.registerTool(name,{title,description,inputSchema},async args=>{
-        try {const result=await fn(args);return {content:[{type:'text',text:JSON.stringify(result)}]};}
-        catch(e){console.error(name,String(e?.message??e));return {isError:true,content:[{type:'text',text:JSON.stringify({type:'PLAN_EXECUTION_ERROR',status:'ERROR',error:String(e?.message??e).slice(0,1000)})}]};}
-    });
+    // Fase 1: telemetría transversal en la frontera. El registrador valida el
+    // inputSchema con safeParse ANTES del handler, por lo que captura también el
+    // rechazo de argumentos (Zod) como evento VALIDATION — cerrando el punto ciego
+    // en que el framework rechazaba antes sin registro. No altera el comportamiento
+    // ni los veredictos; preserva el tipo de error PLAN_EXECUTION_ERROR. Best-effort,
+    // separado del registro sellado (reports/telemetry/).
+    const telemetry=createTelemetry({storageRoot:DEFAULT_STORAGE_ROOT});
+    const instrument=createInstrumentedRegistrar(server,telemetry,{defaultErrorType:'PLAN_EXECUTION_ERROR'});
+    for(const [name,title,description,inputSchema,fn] of tools) instrument(name,{title,description,inputSchema},fn);
 }

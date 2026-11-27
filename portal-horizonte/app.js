@@ -1,0 +1,8 @@
+'use strict';
+const by=id=>document.getElementById(id), form=by('booking'), email=by('email');
+by('search').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase('es');let count=0;for(const card of document.querySelectorAll('[data-service]')){card.hidden=!card.dataset.service.includes(q);if(!card.hidden)count++;}by('search-status').textContent=count?`${count} servicio${count===1?'':'s'} disponible${count===1?'':'s'}`:'No se encontraron servicios';});
+for(const a of document.querySelectorAll('[data-select]'))a.addEventListener('click',()=>{by('service').value=a.dataset.select;});
+function clearError(){by('form-error').hidden=true;by('email-error').hidden=true;email.removeAttribute('aria-invalid');}
+form.addEventListener('reset',clearError);
+form.addEventListener('submit',e=>{e.preventDefault();clearError();by('cancel-status').textContent='';if(!email.validity.valid){email.setAttribute('aria-invalid','true');by('email-error').textContent='Ingresa un correo válido, por ejemplo prueba@example.com.';by('email-error').hidden=false;email.focus();return;}if(!by('name').value.trim()||!by('service').value||!by('slot').value){by('form-error').textContent='Completa el nombre, el servicio y el horario.';by('form-error').hidden=false;return;}by('confirmation-text').textContent=`${by('service').selectedOptions[0].textContent} · ${by('slot').value} · Solicitud de demostración HZ-001`;by('confirmation').hidden=false;form.hidden=true;by('cancel').focus();});
+by('cancel').addEventListener('click',()=>{by('confirmation').hidden=true;form.hidden=false;form.reset();by('cancel-status').textContent='Cita cancelada';by('name').focus();});

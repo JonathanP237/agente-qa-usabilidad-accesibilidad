@@ -11,12 +11,23 @@ test-results/
 playwright-report/
 coverage/
 
-# Resultados generados por el agente
+# Resultados generados por el agente (ejecuciones, evidencias, informes intermedios)
 reports/
+# Excepción: se publica únicamente el informe CLIENT final (PDF y Markdown).
+!reports/
+reports/*
+!reports/mcp-final-reports/
+reports/mcp-final-reports/*
+!reports/mcp-final-reports/1dc9617d-7b88-4d55-88ce-2781e285f45f/
+reports/mcp-final-reports/1dc9617d-7b88-4d55-88ce-2781e285f45f/*
+!reports/mcp-final-reports/1dc9617d-7b88-4d55-88ce-2781e285f45f/informe-cliente.md
+!reports/mcp-final-reports/1dc9617d-7b88-4d55-88ce-2781e285f45f/informe-cliente.pdf
 
-# Archivos temporales
+# Respaldos de steering y archivos temporales
+*.bak
 *.log
 *.tmp
+tmp-*.mjs
 
 # Sistema operativo
 .DS_Store

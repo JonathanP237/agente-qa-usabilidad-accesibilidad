@@ -17,7 +17,7 @@ import { sealExecution,verifyExecutionIntegrity } from '../../core/storage/integ
 
 const executionId='523085f0-4784-4dc8-9c76-641fb6f47c0e';
 test('MCP publica únicamente evaluación y verificación de cierre con entradas estrictas',()=>{
- const m=new Map();registerClosureTools({registerTool:(n,config,handler)=>m.set(n,{config,handler})},{});assert.equal(m.size,2);assert.ok(!m.has('seal_execution'));for(const {config} of m.values()){const js=z.toJSONSchema(config.inputSchema,{io:'input'});assert.deepEqual(js.required,['executionId']);assert.ok(config.inputSchema.safeParse({executionId}).success);assert.ok(!config.inputSchema.safeParse({executionId,approved:true}).success);}
+ const m=new Map();registerClosureTools({registerTool:(n,config,handler)=>m.set(n,{config,handler})},{});assert.equal(m.size,3);assert.ok(!m.has('seal_execution'));assert.ok(m.has('evaluate_execution_exit')&&m.has('finalize_execution')&&m.has('verify_execution_closure'));for(const {config} of m.values()){const js=z.toJSONSchema(config.inputSchema,{io:'input'});assert.deepEqual(js.required,['executionId']);assert.ok(config.inputSchema.safeParse({executionId}).success);assert.ok(!config.inputSchema.safeParse({executionId,approved:true}).success);}
 });
 test('Integra cierre v2, revisión externa, evidencias formales y verificación histórica compatible',async t=>{
  const root=await mkdtemp(join(tmpdir(),'triage-integration-'));t.after(()=>rm(root,{recursive:true,force:true}));

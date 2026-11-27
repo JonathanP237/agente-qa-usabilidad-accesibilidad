@@ -5,6 +5,18 @@ import {join} from 'node:path';
 import {resolveTarget,restrictLocalContext} from '../config/web-target.js';
 export const WEB_TASK_TOOLS=Object.freeze(['run_usability_tasks','analyze_error_recovery','analyze_keyboard']);
 const need=(v,m)=>{if(!v)throw new Error(m);};
+// Error de contrato accionable (aditivo): conserva el mensaje histórico como prefijo
+// de .message para no romper comparaciones existentes, y adjunta campos estructurados
+// (code, field, constraint, fix, retryable) para que el agente identifique y corrija
+// sin reintentar con los mismos argumentos. No flexibiliza ninguna validación.
+const SELECTOR_HELP='Usa un selector CSS simple sin combinadores ni espacios: etiqueta, #id, .clase, [attr] o [attr="valor"] concatenados (p. ej. [data-service] o #cards). No uses descendientes ("a b"), ">", XPath ni motores de selector.';
+function contractError(base,{code,field,constraint,fix,retryable=false}={}){
+ const detail=[fix?`Acción: ${fix}`:null,`Reintentar con los mismos argumentos: ${retryable?'sí':'no'}`].filter(Boolean).join('. ');
+ const error=new Error(detail?`${base} — ${detail}`:base);
+ error.code=code??'WEB_CONTRACT';error.field=field??null;error.constraint=constraint??null;error.retryable=retryable;
+ return error;
+}
+const needField=(v,base,info)=>{if(!v)throw contractError(base,info);};
 const keys=(o,a)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===a.length&&a.every(k=>Object.hasOwn(o,k));
 const str=(x,n=200)=>typeof x==='string'&&x.length>0&&x.length<=n;
 // Simple CSS only, no combinators, arbitrary selectors engines, scripts or XPath.
@@ -19,12 +31,12 @@ export function validateWebTask(task,tool){
   need(s&&typeof s==='object','Paso web inválido');
   if(s.kind==='action'){
    actions++;
-   if(s.action==='press'||s.action==='type'){need(keys(s,['kind','action','value'])&&str(s.value,120)&&(s.action!=='press'||key.test(s.value)),'Tecla o texto inválido');}
-   else if(s.action==='click'){need(keys(s,['kind','action','selector'])&&sel(s.selector),'Selector click inválido');}
-   else {need(['fill','select'].includes(s.action)&&keys(s,['kind','action','selector','value'])&&sel(s.selector)&&typeof s.value==='string'&&s.value.length<=120,'Acción web inválida');}
+   if(s.action==='press'||s.action==='type'){needField(keys(s,['kind','action','value'])&&str(s.value,120)&&(s.action!=='press'||key.test(s.value)),'Tecla o texto inválido',{code:'WEB_KEY_INVALID',field:'value',constraint:'press admite solo teclas permitidas (Tab, Shift+Tab, Enter, Space, Escape, flechas, Home, End, Backspace, Delete, Control+A o un carácter); type admite texto de hasta 120 caracteres',fix:'Usa una tecla permitida para press o un texto válido para type',retryable:false});}
+   else if(s.action==='click'){needField(keys(s,['kind','action','selector'])&&sel(s.selector),'Selector click inválido',{code:'WEB_SELECTOR_INVALID',field:'selector',constraint:SELECTOR_HELP,fix:'Corrige el selector a un CSS simple sin combinadores',retryable:false});}
+   else {needField(['fill','select'].includes(s.action)&&keys(s,['kind','action','selector','value'])&&sel(s.selector)&&typeof s.value==='string'&&s.value.length<=120,'Acción web inválida',{code:'WEB_ACTION_INVALID',field:'selector/value',constraint:`La acción debe ser fill o select, con selector CSS simple y value de hasta 120 caracteres. ${SELECTOR_HELP}`,fix:'Revisa action, selector y value',retryable:false});}
    if(tool==='analyze_keyboard')need(['press','type'].includes(s.action),'Teclado no admite acciones con ratón ni fill');
   }else{
-   need(s.kind==='check'&&sel(s.selector),'Comprobación web inválida');checks++;
+   needField(s.kind==='check'&&sel(s.selector),'Comprobación web inválida',{code:'WEB_CHECK_SELECTOR_INVALID',field:'selector',constraint:SELECTOR_HELP,fix:'En un paso de comprobación usa kind:"check" y un selector CSS simple sin combinadores (p. ej. [data-service] en vez de "#cards article")',retryable:false});checks++;
    if(['visible','hidden','focused'].includes(s.check))need(keys(s,['kind','check','selector']),'Comprobación inválida');
    else if(s.check==='countVisible')need(keys(s,['kind','check','selector','expected'])&&Number.isInteger(s.expected)&&s.expected>=0&&s.expected<=100,'Conteo inválido');
    else if(s.check==='attributeEquals')need(keys(s,['kind','check','selector','attribute','expected'])&&/^(?:aria-[a-z-]+|role|disabled|required|hidden|alt)$/.test(s.attribute)&&typeof s.expected==='string'&&s.expected.length<=160,'Atributo inválido');
