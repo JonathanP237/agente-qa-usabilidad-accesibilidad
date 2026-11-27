@@ -1,10 +1,9 @@
 # Portal Horizonte
 Ejemplo local de un portal de citas para probar UXA-QA Agent. Sin npm, dependencias ni servicios externos. Requiere Node.js.
 
-1. Extraer el ZIP en una carpeta separada del agente.
-2. Abrir PowerShell en esa carpeta y ejecutar `node server.cjs`.
-3. Mantener abierta la terminal y abrir http://127.0.0.1:8080/ en el navegador.
-4. Entregar al agente `requisitos.md`, la URL, la versión 2.0.0 y el alcance autorizado.
+1. Abrir PowerShell en la carpeta `portal-horizonte/` y ejecutar `node server.cjs`.
+2. Mantener abierta la terminal y abrir http://127.0.0.1:8080/ en el navegador.
+3. Entregar al agente `requisitos.md`, la URL, la versión 2.0.0 y el alcance autorizado.
 
 Usar datos ficticios: Ana Prueba, prueba@example.com, Documentos, 09:00. No envía ni almacena datos personales. Recargar reinicia la sesión. Para detenerlo, Ctrl+C.
 
